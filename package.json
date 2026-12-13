@@ -1,0 +1,67 @@
+{
+  "name": "harforge",
+  "version": "0.1.0",
+  "description": "Zero-dependency, offline CLI & library to sanitize HAR files (PII/secrets), infer schemas & TypeScript types, generate MSW/Playwright mocks, and create token-efficient API summaries for AI coding agents.",
+  "keywords": [
+    "har",
+    "sanitize",
+    "pii",
+    "redaction",
+    "msw",
+    "playwright",
+    "mock",
+    "openapi",
+    "typescript",
+    "cli",
+    "ai",
+    "llm",
+    "codex"
+  ],
+  "homepage": "https://github.com/leeminwuk/harforge#readme",
+  "bugs": {
+    "url": "https://github.com/leeminwuk/harforge/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leeminwuk/harforge.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Minuk Lee",
+    "email": "lmo2914@naver.com",
+    "url": "https://github.com/leeminwuk"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "harforge": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "build": "npm run clean && tsc -p tsconfig.json && node -e \"import('node:fs').then(fs => fs.chmodSync('dist/cli.js', 0o755))\"",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
